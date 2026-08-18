@@ -8,7 +8,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        "header-yellow": "#eec112",
+        "header-yellow": "#eab308",
         "body-yellow": "#fce116",
         "footer-black": "#000000",
         "text-dark": "#111111",

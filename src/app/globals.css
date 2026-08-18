@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-header-yellow: #eec112;
+  --color-header-yellow: #eab308;
   --color-body-yellow: #fce116;
   --color-footer-black: #000000;
   --color-text-dark: #111111;
 
   --font-serif: var(--font-serif), Georgia, Cambria, "Times New Roman", Times, serif;
   --font-sans: var(--font-sans), Montserrat, Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-mono), "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer utilities {
   .bg-header-yellow {
-    background-color: #eec112;
+    background-color: #eab308;
   }
   .bg-body-yellow {
     background-color: #fce116;

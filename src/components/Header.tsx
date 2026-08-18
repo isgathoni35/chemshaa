@@ -14,7 +14,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMenu }) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="relative flex items-center justify-between w-full bg-[#eec112] px-5 py-3.5 shadow-sm select-none z-10"
+      className="relative flex items-center justify-between w-full bg-header-yellow px-5 py-3.5 shadow-sm select-none z-10"
       aria-label="App Header"
     >
       {/* Invisible placeholder for true horizontal centering of the logo */}

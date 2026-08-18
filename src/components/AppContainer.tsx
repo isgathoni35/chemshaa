@@ -25,11 +25,11 @@ export const AppContainer: React.FC<AppContainerProps> = ({ children }) => {
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className="w-full max-w-[430px] min-h-[100dvh] md:min-h-[820px] md:h-[840px] md:max-h-[90vh] bg-[#fce116] flex flex-col justify-between relative shadow-2xl md:rounded-[36px] overflow-hidden md:border md:border-yellow-500/30 md:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8),0_0_40px_rgba(238,193,18,0.15)]"
+        className="w-full max-w-[430px] min-h-[100dvh] md:min-h-[820px] md:h-[840px] md:max-h-[90vh] bg-body-yellow flex flex-col justify-between relative shadow-2xl md:rounded-[36px] overflow-hidden md:border md:border-yellow-500/30 md:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8),0_0_40px_rgba(238,193,18,0.15)]"
       >
         {/* Subtle simulated speaker notch for desktop phone simulation */}
         <div
-          className="hidden md:flex justify-center items-center w-full bg-[#eec112] pt-2 pb-0 select-none pointer-events-none z-20"
+          className="hidden md:flex justify-center items-center w-full bg-header-yellow pt-2 pb-0 select-none pointer-events-none z-20"
           aria-hidden="true"
         >
           <div className="w-14 h-1 bg-black/20 rounded-full" />
