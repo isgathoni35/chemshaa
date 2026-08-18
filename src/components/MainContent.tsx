@@ -76,8 +76,9 @@ export const MainContent: React.FC = () => {
         {/* Feedback Link */}
         <motion.div variants={itemVariants} className="text-center">
           <a
-            href="#feedback"
-            onClick={(e) => e.preventDefault()}
+            href="https://play.google.com/store/apps/details?id=com.chemshaa"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-block font-sans font-semibold text-[14px] text-[#111111] underline underline-offset-4 decoration-[#111111]/70 hover:decoration-[#111111] hover:opacity-80 active:opacity-60 transition-opacity cursor-pointer"
           >
             Share your feedback on our app
