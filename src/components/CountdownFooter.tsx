@@ -34,6 +34,7 @@ export const CountdownFooter: React.FC = () => {
         className="flex items-center justify-center font-mono tracking-widest"
       >
         <span
+          suppressHydrationWarning
           className="font-mono font-bold text-4xl sm:text-[44px] md:text-5xl tracking-widest text-white tabular-nums drop-shadow-md"
           style={{ fontFamily: "var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" }}
           aria-live="polite"

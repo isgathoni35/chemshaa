@@ -8,6 +8,7 @@ export interface CountdownResult {
   minutes: string;
   seconds: string;
   totalSecondsRemaining: number;
+  isMounted: boolean;
 }
 
 /**
@@ -21,22 +22,31 @@ function getTomorrow2PM(): Date {
   return target;
 }
 
+const DEFAULT_INITIAL_TIME = "14:49:40";
+
 export function useCountdown(customTargetDate?: Date): CountdownResult {
-  // Default to tomorrow at 2:00 PM if no custom date is provided
+  const [isMounted, setIsMounted] = useState(false);
+  const [formattedTime, setFormattedTime] = useState<string>(DEFAULT_INITIAL_TIME);
+  const [timeLeft, setTimeLeft] = useState<number>(14 * 3600 + 49 * 60 + 40);
+
   const targetTime = useMemo(() => {
     return customTargetDate ? customTargetDate.getTime() : getTomorrow2PM().getTime();
   }, [customTargetDate]);
 
-  const [timeLeft, setTimeLeft] = useState<number>(() => {
-    const diff = Math.max(0, Math.floor((targetTime - Date.now()) / 1000));
-    return diff > 0 ? diff : 14 * 3600 + 49 * 60 + 40; // Default preview fallback: 14:49:40
-  });
-
   useEffect(() => {
+    setIsMounted(true);
+
     const calculateRemaining = () => {
       const now = Date.now();
       const diffInSeconds = Math.max(0, Math.floor((targetTime - now) / 1000));
       setTimeLeft(diffInSeconds);
+
+      const hours = Math.floor(diffInSeconds / 3600);
+      const minutes = Math.floor((diffInSeconds % 3600) / 60);
+      const seconds = diffInSeconds % 60;
+      const pad = (n: number) => String(n).padStart(2, "0");
+
+      setFormattedTime(`${pad(hours)}:${pad(minutes)}:${pad(seconds)}`);
     };
 
     calculateRemaining();
@@ -48,19 +58,14 @@ export function useCountdown(customTargetDate?: Date): CountdownResult {
   const hours = Math.floor(timeLeft / 3600);
   const minutes = Math.floor((timeLeft % 3600) / 60);
   const seconds = timeLeft % 60;
-
   const pad = (n: number) => String(n).padStart(2, "0");
-
-  const formattedHours = pad(hours);
-  const formattedMinutes = pad(minutes);
-  const formattedSeconds = pad(seconds);
-  const formattedTime = `${formattedHours}:${formattedMinutes}:${formattedSeconds}`;
 
   return {
     formattedTime,
-    hours: formattedHours,
-    minutes: formattedMinutes,
-    seconds: formattedSeconds,
+    hours: pad(hours),
+    minutes: pad(minutes),
+    seconds: pad(seconds),
     totalSecondsRemaining: timeLeft,
+    isMounted,
   };
 }
