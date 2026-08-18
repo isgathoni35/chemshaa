@@ -27,7 +27,9 @@ export const metadata: Metadata = {
   title: "ChemShaa - Live Trivia Lobby",
   description: "Get ready for tomorrow's live trivia show on ChemShaa!",
   icons: {
-    icon: "/favicon.ico",
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
   },
 };
 
@@ -36,7 +38,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#eec112",
+  themeColor: "#eab308",
 };
 
 export default function RootLayout({
