@@ -4,7 +4,11 @@ import React from "react";
 import { MoreVertical } from "lucide-react";
 import { motion } from "framer-motion";
 
-export const Header: React.FC = () => {
+interface HeaderProps {
+  onOpenMenu?: () => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({ onOpenMenu }) => {
   return (
     <motion.header
       initial={{ opacity: 0, y: 20 }}
@@ -28,7 +32,8 @@ export const Header: React.FC = () => {
       {/* 3-Dot Vertical Menu Icon */}
       <button
         type="button"
-        className="w-8 h-8 flex items-center justify-center text-[#111111] hover:bg-black/10 active:bg-black/20 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black/40"
+        onClick={onOpenMenu}
+        className="w-8 h-8 flex items-center justify-center text-[#111111] hover:bg-black/10 active:bg-black/20 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black/40 cursor-pointer"
         aria-label="More options menu"
         title="More options"
       >

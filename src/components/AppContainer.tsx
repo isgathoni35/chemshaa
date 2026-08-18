@@ -9,7 +9,7 @@ interface AppContainerProps {
 
 export const AppContainer: React.FC<AppContainerProps> = ({ children }) => {
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-zinc-950 via-zinc-900 to-black flex items-center justify-center p-0 md:p-6 lg:p-10 relative overflow-hidden font-sans">
+    <div className="min-h-screen w-full bg-gradient-to-br from-zinc-950 via-zinc-900 to-black flex items-center justify-center p-0 md:p-6 lg:p-10 relative overflow-hidden font-sans select-none">
       {/* Ambient background glow for desktop showcase */}
       <div
         className="hidden md:block absolute -top-40 -left-40 w-96 h-96 bg-yellow-500/10 rounded-full blur-3xl pointer-events-none"
@@ -29,14 +29,14 @@ export const AppContainer: React.FC<AppContainerProps> = ({ children }) => {
       >
         {/* Subtle simulated speaker notch for desktop phone simulation */}
         <div
-          className="hidden md:flex justify-center items-center w-full bg-[#eec112] pt-2 pb-0 select-none pointer-events-none"
+          className="hidden md:flex justify-center items-center w-full bg-[#eec112] pt-2 pb-0 select-none pointer-events-none z-20"
           aria-hidden="true"
         >
           <div className="w-14 h-1 bg-black/20 rounded-full" />
         </div>
 
         {/* Inner Content Slot */}
-        <div className="flex-1 flex flex-col justify-between w-full h-full overflow-hidden">
+        <div className="relative flex-1 flex flex-col justify-between w-full h-full overflow-hidden">
           {children}
         </div>
       </motion.div>

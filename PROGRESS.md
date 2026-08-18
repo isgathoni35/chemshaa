@@ -9,4 +9,7 @@
 - [x] Develop `useCountdown` hook.
 - [x] Implement `CountdownFooter` with live ticking logic.
 - [x] Add Framer Motion entrance animations.
-- [ ] Final visual QA and polish.
+- [x] Final visual QA and polish.
+- [x] Create a MoreMenu.tsx component.
+- [x] Implement state in AppContainer.tsx (or a context provider) to toggle this menu open and closed.
+- [x] Animate the menu sliding in from the right edge of the container using Framer Motion.
